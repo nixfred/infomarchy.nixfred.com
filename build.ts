@@ -292,6 +292,19 @@ function indexHtml(s: Stats, people: People) {
     head({ title: SITE.title, desc: SITE.description, path: '/', index: true }) +
     `<body>
 ${header}<main id="main">
+<section class="announce" aria-label="Contest announcement" id="announce">
+<div class="wrap">
+<div class="announce-in">
+<p class="announce-kicker">${esc(C.WIN.kicker)}</p>
+<h2>${esc(C.WIN.headline)}</h2>
+<p>${esc(C.WIN.body)}</p>
+<div class="announce-links">
+<a class="btn btn-primary" href="${esc(C.WIN.announcementUrl)}">${esc(C.WIN.announcementLabel)}</a>
+<a class="btn btn-ghost" href="${esc(C.WIN.resultsUrl)}">${esc(C.WIN.resultsLabel)}</a>
+</div>
+</div>
+</div>
+</section>
 <section class="hero">
 <div class="wrap hero-in">
 <p class="eyebrow">Omarchy plugin</p>
@@ -426,6 +439,13 @@ ${C.SUB}
 - Source: ${SITE.repo}
 - Site: ${SITE.origin}/
 - Back to nixfred.com: ${SITE.home}
+
+## ${C.WIN.headline}
+
+${C.WIN.body}
+
+- ${C.WIN.announcementLabel}: ${C.WIN.announcementUrl}
+- ${C.WIN.resultsLabel}: ${C.WIN.resultsUrl}
 
 ## Install
 

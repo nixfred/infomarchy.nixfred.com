@@ -1,7 +1,8 @@
 // All page copy and facts live here. The build renders index.html, index.md,
 // the agent skill and the WebMCP tool text from this one file.
 // Rules: short sentences, plain English, no dashes used as punctuation,
-// nothing that is not in https://github.com/nixfred/infomarchy.
+// plugin facts come from https://github.com/nixfred/infomarchy. The contest
+// announcement is from the official @omarchy post and contest.omarchy.org.
 
 export const SITE = {
   origin: 'https://infomarchy.io',
@@ -11,14 +12,29 @@ export const SITE = {
   readmeRaw: 'https://raw.githubusercontent.com/nixfred/infomarchy/master/README.md',
   home: 'https://nixfred.com/',
   email: 'frednix@gmail.com',
-  title: 'Infomarchy: AI sessions, usage and machine stats on your Omarchy wallpaper',
+  title: 'Infomarchy: 7th place in Omarchy Plugin Contest #2',
   description:
-    'Infomarchy is an MIT licensed Omarchy plugin. It draws every AI agent on your machine, what each is doing, what it cost, and how the box is holding up, live on your desktop.',
+    'Infomarchy placed 7th in Omarchy Plugin Contest #2, announced by @omarchy on November 27, 2026. It is an MIT licensed Omarchy plugin that draws every AI agent on your machine, what each is doing, what it cost, and how the box is holding up, live on your desktop.',
 }
 
 export const TAGLINE = 'Your wallpaper, promoted to information desk.'
 export const SUB =
   'An Omarchy plugin under the MIT license. It draws every AI agent on your machine, what each is doing, what it cost, and how the box is holding up, live on your desktop in your current theme.'
+
+// Official results: Infomarchy placed 7th in Plugin Contest #2.
+// Sources: https://x.com/omarchy/status/2126403652361523630 (posted
+// 2026-11-27T19:51:52.000Z by @omarchy) and
+// https://contest.omarchy.org/plugins-2026-autumn (closed 27 Nov 2026,
+// 16:00 UTC; 7th of 100 plugins, 17 of 575 votes, $650 prize).
+export const WIN = {
+  kicker: 'Winner',
+  headline: '7th place in Omarchy Plugin Contest #2',
+  body: 'Infomarchy, by Fred Nix and Larry, finished 7th of 100 plugins. The official @omarchy account announced the top 10 on November 27, 2026. Seventh place carries a $650 prize.',
+  announcementLabel: 'Official announcement on X',
+  announcementUrl: 'https://x.com/omarchy/status/2126403652361523630',
+  resultsLabel: 'Contest results',
+  resultsUrl: 'https://contest.omarchy.org/',
+}
 
 // Verbatim from the repo README "Install" block. The build compares this to
 // the live README and warns if it drifted.

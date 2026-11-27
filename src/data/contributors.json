@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-10-28",
+  "fetched": "2026-11-27",
   "people": [
     {
       "login": "nixfred",
@@ -113,6 +113,70 @@
       ]
     },
     {
+      "login": "brentkearney",
+      "name": "Brent",
+      "url": "https://github.com/brentkearney",
+      "avatar": "brentkearney.jpg",
+      "merged": [
+        {
+          "number": 47,
+          "title": "Show Hermes CLI and Desktop sessions",
+          "url": "https://github.com/nixfred/infomarchy/pull/47"
+        },
+        {
+          "number": 48,
+          "title": "Fix load failure on Hyprland 0.57",
+          "url": "https://github.com/nixfred/infomarchy/pull/48"
+        },
+        {
+          "number": 49,
+          "title": "Show Oh My Pi (omp) sessions",
+          "url": "https://github.com/nixfred/infomarchy/pull/49"
+        }
+      ]
+    },
+    {
+      "login": "reverb256",
+      "name": "Reverb",
+      "url": "https://github.com/reverb256",
+      "avatar": "reverb256.jpg",
+      "merged": [
+        {
+          "number": 11,
+          "title": "fix: recognize Hermes launched via python -m hermes_cli.main",
+          "url": "https://github.com/nixfred/infomarchy/pull/11"
+        },
+        {
+          "number": 39,
+          "title": "perf: event-driven refresh on top of the poll, watches built from HOME",
+          "url": "https://github.com/nixfred/infomarchy/pull/39"
+        },
+        {
+          "number": 50,
+          "title": "feat: let the module strip leave the wallpaper",
+          "url": "https://github.com/nixfred/infomarchy/pull/50"
+        }
+      ]
+    },
+    {
+      "login": "afoxybouquet",
+      "name": "",
+      "url": "https://github.com/afoxybouquet",
+      "avatar": "afoxybouquet.png",
+      "merged": [
+        {
+          "number": 44,
+          "title": "feat: opt-in wallpaperPassthrough for plugins that draw their own wallpaper",
+          "url": "https://github.com/nixfred/infomarchy/pull/44"
+        },
+        {
+          "number": 45,
+          "title": "fix: SUPER+D overlay respects the bar's exclusive zone",
+          "url": "https://github.com/nixfred/infomarchy/pull/45"
+        }
+      ]
+    },
+    {
       "login": "alinuxfan",
       "name": "Adam",
       "url": "https://github.com/alinuxfan",
@@ -181,24 +245,6 @@
           "number": 34,
           "title": "feat: recognise Cursor sessions, from the IDE as well as the terminal",
           "url": "https://github.com/nixfred/infomarchy/pull/34"
-        }
-      ]
-    },
-    {
-      "login": "reverb256",
-      "name": "Reverb",
-      "url": "https://github.com/reverb256",
-      "avatar": "reverb256.jpg",
-      "merged": [
-        {
-          "number": 11,
-          "title": "fix: recognize Hermes launched via python -m hermes_cli.main",
-          "url": "https://github.com/nixfred/infomarchy/pull/11"
-        },
-        {
-          "number": 39,
-          "title": "perf: event-driven refresh on top of the poll, watches built from HOME",
-          "url": "https://github.com/nixfred/infomarchy/pull/39"
         }
       ]
     },
