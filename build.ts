@@ -204,7 +204,7 @@ function head(o: { title: string; desc: string; path: string; index: boolean }) 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.desc)}">
-<meta name="theme-color" content="#0c0b0a">
+<meta name="theme-color" content="#0b1520">
 <meta name="color-scheme" content="dark">
 ${o.index ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical" href="${url}">
 <meta property="og:site_name" content="Infomarchy">

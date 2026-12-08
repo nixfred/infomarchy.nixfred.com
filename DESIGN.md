@@ -1,17 +1,22 @@
 ---
 name: infomarchy.io
-description: The bill. A screenprinted gig poster on black stock, two inks, then the poster's small print.
+description: The bill. A gig poster in the Infomarchy dashboard's own colours, navy-black ground with teal-slate glass, then the poster's small print.
 colors:
-  stock: "#0c0b0a"
-  stock-raised: "#15130f"
-  code-bg: "#080706"
-  ink: "#f2ece0"
-  ink-soft: "#c9c1b2"
-  muted: "#a39b8d"
-  fluo: "#ff4f86"
-  fluo-hover: "#ff73a0"
-  rule: "rgba(242, 236, 224, 0.14)"
-  rule-strong: "rgba(242, 236, 224, 0.42)"
+  stock: "#0b1520"
+  stock-raised: "#0f1c28"
+  code-bg: "#08111a"
+  glass: "rgba(22, 44, 56, 0.62)"
+  glass-solid: "#142a36"
+  glass-line: "#2a4757"
+  ink: "#d6dde3"
+  ink-soft: "#b9c4ce"
+  muted: "#8a9aa8"
+  seafoam: "#9fd0cc"
+  seafoam-hover: "#b8dfdb"
+  khaki: "#c4bc84"
+  steel-blue: "#5aa6d6"
+  slate-cyan: "#6f98a8"
+  sage: "#8c9a6a"
 typography:
   display:
     fontFamily: "Bricolage Grotesque, sans-serif"
@@ -49,12 +54,12 @@ components:
     rounded: "{rounded.button}"
     height: "44px"
   button-hover:
-    backgroundColor: "{colors.fluo}"
+    backgroundColor: "{colors.seafoam}"
   copy:
-    backgroundColor: "{colors.fluo}"
+    backgroundColor: "{colors.seafoam}"
     textColor: "{colors.stock}"
   snipe:
-    backgroundColor: "{colors.ink}"
+    backgroundColor: "{colors.khaki}"
     textColor: "{colors.stock}"
 ---
 
@@ -78,19 +83,23 @@ Direction candidates considered (ordered by resonance, roll assigned 7):
 Distinct from Fred's other Impeccable sites: buildlarry.com (airport departures board), how.nixfred.com (night field guide), blip.technology (night airmail).
 
 **Key characteristics:**
-- One object: the poster frame with four registration marks. Nothing else on the page is framed like it.
-- Two inks on warm black stock: paper white and fluorescent pink. No third hue.
-- One pink flood: the contest results band directly under the poster.
+- One object: the poster frame with four registration marks, a teal-slate glass panel with a thin cool border and a subtle backdrop blur. Nothing else on the page is framed like it.
+- Palette (Fred, Dec 8, 2026: "I dont like the pink....use the colors from the screen shot."): taken from the Infomarchy dashboard laid over the rainy night city. The earlier warm black and fluorescent pink inks are gone.
+- One khaki flood: the contest results band directly under the poster, and the snipe.
 - Sharp corners on the poster and the admission box; 6px only on buttons.
 
 ## Colors
-- **Stock** #0c0b0a ground, **raised stock** #15130f for the admission box, **code** #080706.
-- **Ink** #f2ece0 (16.7:1 on stock), **ink soft** #c9c1b2 (11:1), **muted** #a39b8d (7.1:1).
-- **Fluo pink** #ff4f86 (6.3:1 on stock, and stock on pink is 6.3:1): the tagline, links, the agent dots, Copy, and the results flood.
+Contrast ratios are against the navy ground #0b1520 / the glass blend #12232f.
+- **Ground** #0b1520, **second step** #0f1c28, **code** #08111a.
+- **Glass** rgba(22, 44, 56, 0.62) (solid fallback #142a36), border #2a4757.
+- **Ink** #d6dde3 (13.4 / 11.7:1), **ink soft** #b9c4ce, **muted** #8a9aa8 (6.4 / 5.6:1).
+- **Seafoam** #9fd0cc (10.8 / 9.5:1): the main accent. Tagline, links, Copy, focus rings, selection, quote marks. Hover #b8dfdb.
+- **Khaki** #c4bc84 (9.5:1 on ground; navy text on khaki 9.5:1): the contest band and the snipe, with navy text.
+- **Steel blue** #5aa6d6 (6.9:1), **slate cyan** #6f98a8 (lifted from #4f7a8c, which was only 3.9:1) and **sage** #8c9a6a (6.1:1): the agent dots and feature dots only. Steel blue #3d6e9a is kept out of text (3.4:1).
 
 ### Named rules
-- **Two inks.** Paper white and fluo pink on black. A new colour needs a reason from the product.
-- **One flood.** Only the results band is solid pink. The snipe is paper white.
+- **Dashboard colours only.** Navy ground, teal-slate glass, seafoam, khaki, steel, slate, sage. No pink.
+- **One khaki flood.** Only the results band and the snipe are solid khaki.
 - **No side stripes.** Never a one-sided border or bar on any box, the results band included (the old banner's left stripe was called "vibe coded"). Full borders, rules across the full width, or floods only.
 
 ## Typography
@@ -108,11 +117,11 @@ Distinct from Fred's other Impeccable sites: buildlarry.com (airport departures 
 Flat print. The snipe and the demo screenshot carry one soft offset shadow each. No glows.
 
 ## Components
-- **Poster frame:** 1px ink rule, four crosshair registration marks, a faint pink radial in the top right.
+- **Poster frame:** glass panel, 1px #2a4757 border, four crosshair registration marks, backdrop blur 14px. The page behind it carries two soft steel and slate radial glows so the glass reads.
 - **Lineup:** three rows of agent names, largest first, from the README's provider list. Four dots pulse (staggered, 2.4s, expo ease); idle agents get a hollow dot. This is the page's one authored motion; static with reduced motion.
-- **Snipe:** paper-white strip rotated -2.2deg across the poster, bleeding past the frame, linking to #win.
+- **Snipe:** khaki strip with navy text, rotated -2.2deg across the poster, bleeding past the frame, linking to #win.
 - **Admission box:** "Install in three commands", note, GitHub button, and a terminal panel with a Copy bar. Copy turns to "Copied", or selects the text and says "Press Ctrl+C" if the clipboard refuses. Long commands wrap with a hanging indent.
-- **Results band:** pink flood, black type: headline, the exact results sentence, the source links.
+- **Results band:** khaki flood, navy type: headline, the exact results sentence, the source links.
 
 ## Do's and Don'ts
 - Do take every claim from the plugin README, GitHub at build time, or the official contest results.
