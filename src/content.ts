@@ -14,7 +14,7 @@ export const SITE = {
   email: 'frednix@gmail.com',
   title: 'Infomarchy: 7th place in Omarchy Plugin Contest #2',
   description:
-    'Infomarchy placed 7th in Omarchy Plugin Contest #2, announced by @omarchy on November 27, 2026. It is an MIT licensed Omarchy plugin that draws every AI agent on your machine, what each is doing, what it cost, and how the box is holding up, live on your desktop.',
+    'Infomarchy placed 7th of 100 in Omarchy Plugin Contest #2. An MIT licensed Omarchy plugin that draws every AI agent on your machine live on your wallpaper.',
 }
 
 export const TAGLINE = 'Your wallpaper, promoted to information desk.'
