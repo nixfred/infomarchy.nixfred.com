@@ -270,7 +270,12 @@ ul { margin: 0; padding: 0; list-style: none; }
   .poster-top { display: contents; }
   .title-block { order: 1; }
   .snipe { order: 2; }
-  .admit { order: 3; grid-template-columns: minmax(0, 1fr); }
+  .admit { order: 3; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .admit-copy { display: contents; }
+  .admit-h { order: 1; }
+  .admit .code { order: 2; }
+  .admit-note { order: 3; margin-top: 0.9rem; }
+  .admit-links { order: 4; }
   .bill-wrap { order: 4; margin-top: 2.25rem; }
   .win-in { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .req-cols { grid-template-columns: minmax(0, 1fr); }
