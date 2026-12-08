@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Local verification: serve dist/, check links/assets, external refs, dashes, overflow, shots."""
-import re, subprocess, sys, time, urllib.request, urllib.error, pathlib
+import os, re, subprocess, sys, time, urllib.request, urllib.error, pathlib
 from html.parser import HTMLParser
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / 'dist'
-PORT = 8765
+PORT = int(os.environ.get("VERIFY_PORT", "8765"))
 B = f'http://127.0.0.1:{PORT}'
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '--bind', '127.0.0.1', '--directory', str(DIST)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1)
@@ -37,7 +37,7 @@ try:
             print(code, u)
             if code != 200: bad(u)
     # extra files
-    for u in ('/robots.txt', '/sitemap.xml', '/index.md', '/404.html', '/.well-known/agent-skills/index.json', '/.well-known/agent-skills/install-infomarchy/SKILL.md', '/fonts/kanit-500.woff2', '/og.png', '/favicon.ico', '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png', '/nixfred-logo.svg'):
+    for u in ('/robots.txt', '/sitemap.xml', '/index.md', '/llms.txt', '/404.html', '/.well-known/agent-skills/index.json', '/.well-known/agent-skills/install-infomarchy/SKILL.md', '/fonts/bricolage-grotesque-latin.woff2', '/fonts/schibsted-grotesk-latin.woff2', '/fonts/jetbrains-mono-500-latin.woff2', '/og.png', '/favicon.ico', '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png', '/nixfred-logo.svg'):
         try: code = urllib.request.urlopen(B + u).status
         except urllib.error.HTTPError as e: code = e.code
         print(code, B + u)
@@ -77,8 +77,8 @@ try:
                 ext = [u for u in reqs if not u.startswith(B) and not u.startswith('data:')]
                 sw = pg.evaluate("document.documentElement.scrollWidth"); cw = pg.evaluate("document.documentElement.clientWidth")
                 small = pg.evaluate("""() => [...document.querySelectorAll('a,button')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height<43.5&&!e.classList.contains('skip')}).map(e=>e.textContent.trim().slice(0,30)+' '+Math.round(e.getBoundingClientRect().height))""")
-                font_ok = pg.evaluate("document.fonts.check('500 20px Kanit')")
-                print(f'{name} {path}: scrollW={sw} clientW={cw} external={ext} console={errs} fontKanit={font_ok} tap<44={small if w<500 else "n/a"}')
+                pg.evaluate("document.fonts.ready"); font_ok = pg.evaluate("document.fonts.check('800 20px \"Bricolage Grotesque\"') && document.fonts.check('400 16px \"Schibsted Grotesk\"')")
+                print(f'{name} {path}: scrollW={sw} clientW={cw} external={ext} console={errs} fonts={font_ok} tap<44={small if w<500 else "n/a"}')
                 if sw > cw: bad(f'horizontal overflow {name} {path}')
                 if ext: bad(f'external requests {ext}')
                 if errs: bad(f'console {errs}')

@@ -34,7 +34,23 @@ export const WIN = {
   announcementUrl: 'https://x.com/omarchy/status/2126403652361523630',
   resultsLabel: 'Contest results',
   resultsUrl: 'https://contest.omarchy.org/',
+  place: '7th',
+  plugins: 100,
+  votes: 17,
+  totalVotes: 575,
+  prize: '$650',
+  announced: 'November 27, 2026',
+  snipe: '7th place · Omarchy Plugin Contest #2',
+  results: 'Seventh of 100 plugins. 17 of 575 votes. A $650 prize.',
 }
+
+// Agents the plugin detects, in the order the README lists them.
+export const LINEUP = [
+  ['Claude Code', 'Codex', 'Cursor', 'Grok'],
+  ['Grok Bot', 'Gemini', 'Hermes', 'opencode', 'aider'],
+  ['Pi', 'Oh My Pi', 'Muse', 'Ollama chats'],
+]
+export const LINEUP_NOTE = 'Every agent on your machine gets a card, detected straight from /proc with nothing to configure. The dot pulses while it thinks.'
 
 // Verbatim from the repo README "Install" block. The build compares this to
 // the live README and warns if it drifted.
@@ -67,15 +83,15 @@ export const FEATURES = [
     tag: 'Agents',
     title: 'Live AI sessions',
     body:
-      'One card per running agent: Claude Code, Codex, Cursor, Grok, Gemini, Hermes, opencode, aider, Ollama chats. They are detected straight from /proc, with no agent-side hooks and nothing to configure. The dot pulses while the agent is thinking.',
-    short: 'One card per running agent, detected from /proc with nothing to configure. The dot pulses while the agent is thinking.',
+      'One card per running agent: Claude Code, Codex, Cursor, Grok, Grok Bot, Gemini, Hermes, opencode, Pi, Oh My Pi, Muse, aider and Ollama chats. They are detected straight from /proc, with no agent-side hooks and nothing to configure. The dot pulses while the agent is thinking. Click a card to jump to its terminal, even inside tmux, Herdr or Boomux.',
+    short: 'One card per running agent, detected from /proc with nothing to configure. Click one to jump to its terminal.',
   },
   {
     tag: 'Limits',
     title: 'Usage and limits',
     body:
-      'Session (5-hour) and weekly (7-day) rate limit meters with time to reset, plus today\'s prompt count and token volume. Meters turn yellow past 60% and red past 85%. It reuses the cache from Omarchy\'s own omarchy.agents widget, so there are no extra logins and no API keys.',
-    short: 'Session and weekly limit meters with time to reset. No extra logins and no API keys.',
+      "Session (5-hour) and weekly (7-day) rate limit meters with time to reset, today's prompt count and token volume, and a 7-day token trend per provider. Meters turn yellow past 60% and red past 85%. It reuses the cache from Omarchy's own omarchy.agents widget, so there are no extra logins and no API keys.",
+    short: 'Session and weekly limit meters with time to reset, plus a 7-day token trend. No extra logins and no API keys.',
   },
   {
     tag: 'History',
@@ -85,6 +101,27 @@ export const FEATURES = [
     short: 'A 7-day heatmap of prompts across every provider, and the newest tasks. Click a running one to jump to its terminal.',
   },
   {
+    tag: 'Operations',
+    title: 'What needs you',
+    body:
+      'Three cards under the sessions. What Changed highlights each repository with new work until you look. Next Actions turns terminal state into one exact control: Answer, Resolve, Review, Resume or Open Project. Project Health shows branch, clean or dirty, ahead or behind, the last commit and the latest CI result.',
+    short: 'What Changed, Next Actions and Project Health: which repo moved, which agent waits on you, and whether CI passed.',
+  },
+  {
+    tag: 'Local AI',
+    title: 'Local AI',
+    body:
+      'Ollama up or down, every loaded model with its VRAM, and GPU use, memory and temperature. Load or unload a model from the desk. Infomarchy never pulls, deletes or auto-loads a model.',
+    short: 'Ollama status, loaded models, VRAM and GPU. Load or unload from the desk; it never auto-loads a model.',
+  },
+  {
+    tag: 'Fleet',
+    title: 'Other machines',
+    body:
+      'FLEET gives one row per ssh host you name, with the agents running there. It is one bounded, read-only ps call per host. An unreachable host reads unreachable, never made up. A separate read-only card covers remote Hermes hosts and their pending approvals.',
+    short: 'One row per ssh host you name, with the agents running there. Read-only, and an unreachable host says so.',
+  },
+  {
     tag: 'Machine',
     title: 'Machine stats',
     body:
@@ -92,11 +129,11 @@ export const FEATURES = [
     short: 'CPU, RAM, disk, Wi-Fi, WAN, throughput, latency and battery. A meter goes red when it is in real trouble.',
   },
   {
-    tag: 'Remote hosts',
-    title: 'Hermes hosts',
+    tag: 'Web',
+    title: 'Web Mode',
     body:
-      'A read-only card for remote Hermes agent hosts. Each row shows whether the host is connected, its current task, and any pending approvals. Rows dim after 5 minutes without fresh data and turn red after 30. Unreachable hosts are flagged. Nothing on the card can approve, deny or control a host.',
-    short: 'A read-only card for remote Hermes hosts: connection status, current task, pending approvals. Stale rows dim, then turn red. Unreachable hosts are flagged.',
+      'The desk in a browser on your phone, tablet or another computer, through Tailscale or with your own HTTPS certificate on a private network. Each viewer gets a revocable link, and privacy mode follows the desktop.',
+    short: 'The desk on your phone or another computer, through Tailscale or your own HTTPS certificate.',
   },
   {
     tag: 'Desktop',
@@ -244,6 +281,19 @@ export const CONTRIBUTOR_WRITEUPS: Record<string, Writeup> = {
     name: 'Wulf Kaal',
     text: 'Added the REMOTE card, an optional read-only roster of agents on other machines. Also added a switch to turn off automatic topic refinement for people who tunnel to a remote Ollama.',
     featured: [13, 12],
+  },
+  brentkearney: {
+    text: 'Fixed the plugin failing to load on Hyprland 0.57 after Omarchy dropped ScreenMoveRemap. Also made Hermes CLI and Desktop sessions and Oh My Pi (omp) sessions show up as live cards.',
+    featured: [48, 49],
+  },
+  afoxybouquet: {
+    text: 'Added an opt-in wallpaper passthrough, so wallpaper plugins that draw their own surface show through the desk. Also made the SUPER+D overlay stay clear of the bar, so the bar stays visible.',
+    featured: [44, 45],
+  },
+  TRIBUSeric: {
+    name: 'Eric Stegemann',
+    text: 'Fixed detection of OpenCode sessions installed through mise, where the binary is named opencode.exe.',
+    featured: [55],
   },
 }
 

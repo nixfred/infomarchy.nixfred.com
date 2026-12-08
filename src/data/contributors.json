@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-11-27",
+  "fetched": "2026-12-08",
   "people": [
     {
       "login": "nixfred",
@@ -109,6 +109,11 @@
           "number": 25,
           "title": "Add Web Mode with LAN, Tailscale and Manual HTTPS",
           "url": "https://github.com/nixfred/infomarchy/pull/25"
+        },
+        {
+          "number": 51,
+          "title": "fix: theme intros on Omarchy 4.5 disable the plugin and hide the cards",
+          "url": "https://github.com/nixfred/infomarchy/pull/51"
         }
       ]
     },
@@ -359,6 +364,19 @@
           "number": 10,
           "title": "feat: show Hermes sessions in Recent Tasks",
           "url": "https://github.com/nixfred/infomarchy/pull/10"
+        }
+      ]
+    },
+    {
+      "login": "TRIBUSeric",
+      "name": "Eric Stegemann",
+      "url": "https://github.com/TRIBUSeric",
+      "avatar": "TRIBUSeric.jpg",
+      "merged": [
+        {
+          "number": 55,
+          "title": "fix: detect OpenCode sessions installed via mise (opencode.exe)",
+          "url": "https://github.com/nixfred/infomarchy/pull/55"
         }
       ]
     }

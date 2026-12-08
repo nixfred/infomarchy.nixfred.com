@@ -204,7 +204,7 @@ function head(o: { title: string; desc: string; path: string; index: boolean }) 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.desc)}">
-<meta name="theme-color" content="#0C0C0C">
+<meta name="theme-color" content="#0c0b0a">
 <meta name="color-scheme" content="dark">
 ${o.index ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical" href="${url}">
 <meta property="og:site_name" content="Infomarchy">
@@ -224,21 +224,46 @@ ${o.index ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-${o.index ? `<link rel="alternate" type="text/markdown" href="/index.md">\n` : ''}<link rel="preload" href="/fonts/kanit-500.woff2" as="font" type="font/woff2" crossorigin>
+${o.index ? `<link rel="alternate" type="text/markdown" href="/index.md">\n` : ''}<link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${A('site.css')}">
 <script src="${A('site.js')}" defer></script>
-</head>
+${o.index ? jsonLd() : ''}</head>
 `
 }
 
+function jsonLd() {
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'SoftwareApplication',
+        name: 'Infomarchy',
+        url: SITE.origin + '/',
+        description: C.SUB,
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'Omarchy (Arch linux)',
+        license: 'https://opensource.org/licenses/MIT',
+        codeRepository: SITE.repo,
+        isAccessibleForFree: true,
+        author: [{ '@type': 'Person', name: 'Fred Nix', url: SITE.home }],
+        award: `${C.WIN.place} place, Omarchy Plugin Contest #2 (${C.WIN.announced})`,
+      },
+      { '@type': 'WebSite', name: 'Infomarchy', url: SITE.origin + '/', publisher: { '@type': 'Person', name: 'Fred Nix', url: SITE.home } },
+    ],
+  }
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`
+}
+
 const header = `<a class="skip" href="#main">Skip to content</a>
-<header>
-<div class="wrap bar-in">
+<header class="top">
+<div class="wrap top-in">
 <a class="logo" href="${SITE.home}" aria-label="nixfred, home"><img src="/nixfred-logo.svg" width="114" height="44" alt=""></a>
 <nav class="nav" aria-label="Primary">
 <a href="/#install">Install</a>
-<a href="/#features">Features</a>
-<a class="nav-more" href="/#contributors">Contributors</a>
+<a href="/#win">Results</a>
+<a class="nav-more" href="/#features">Features</a>
+<a class="nav-more" href="/#contributors">Credits</a>
 <a href="${SITE.repo}">GitHub</a>
 </nav>
 </div>
@@ -246,156 +271,155 @@ const header = `<a class="skip" href="#main">Skip to content</a>
 `
 
 const footer = `<footer class="foot">
-<div class="wrap">
-<a class="foot-link" href="${SITE.home}">nixfred.com</a>
-<p>Fred Nix, Atlanta, GA${SITE.email ? ` · <a href="mailto:${SITE.email}">${SITE.email}</a>` : ''}</p>
-<p>Infomarchy is open source under the MIT license. <a href="${SITE.repo}">Source on GitHub</a>.</p>
+<div class="wrap foot-in">
+<p class="foot-name">Infomarchy</p>
+<p>An Omarchy plugin by Fred Nix and Larry. Open source under the MIT license. <a href="${SITE.repo}">Source on GitHub</a>.</p>
+<p>Fred Nix, Atlanta, GA${SITE.email ? ` · <a href="mailto:${SITE.email}">${SITE.email}</a>` : ''} · <a href="${SITE.home}">nixfred.com</a></p>
 </div>
 </footer>
 `
 
+const marks = `<span class="reg reg-tl" aria-hidden="true"></span><span class="reg reg-tr" aria-hidden="true"></span><span class="reg reg-bl" aria-hidden="true"></span><span class="reg reg-br" aria-hidden="true"></span>`
+
 function installHtml() {
-  return C.INSTALL_LINES.map((l) => {
+  return C.INSTALL_LINES.map((l, n) => {
     const i = l.indexOf('#')
-    return i < 0 ? esc(l) : `${esc(l.slice(0, i))}<span class="cm">${esc(l.slice(i))}</span>`
-  }).join('\n')
+    const nl = n < C.INSTALL_LINES.length - 1 ? '\n' : ''
+    return `<span class="ln">${i < 0 ? esc(l) : `${esc(l.slice(0, i))}<span class="cm">${esc(l.slice(i))}</span>`}${nl}</span>`
+  }).join('')
+}
+
+function lineupHtml() {
+  let n = 0
+  return C.LINEUP.map(
+    (row, r) =>
+      `<li class="bill-row bill-${r + 1}">${row
+        .map((name) => `<span class="act"><i class="dot d${(n++ % 6) + 1}" aria-hidden="true"></i>${esc(name)}</span>`)
+        .join('')}</li>`,
+  ).join('\n')
 }
 
 function indexHtml(s: Stats, people: People) {
   const date = longDate(s.fetched)
   const nf = new Intl.NumberFormat('en-US')
-  const cards = C.FEATURES.map(
-    (f) => `<li class="card">
-<span class="tag">${esc(f.tag)}</span>
+  const program = C.FEATURES.map(
+    (f) => `<li class="act-row">
 <h3>${esc(f.title)}</h3>
 <p class="long">${esc(f.body)}</p>
 <p class="short">${esc(f.short)}</p>
 </li>`,
   ).join('\n')
   const cs = peopleCards(people)
-  const peopleHtml = cs
-    .map(
-      (c) => `<li class="person">
-<a class="p-head" href="${esc(c.url)}"><img class="av" src="${A('av-' + c.avatar)}" width="48" height="48" loading="lazy" decoding="async" alt=""><span class="p-id"><span class="p-name">${esc(c.name)}</span><span class="p-handle">@${esc(c.handle)}</span></span></a>
-<p class="p-role">${esc(c.role)}</p>
-<p class="p-what">${esc(c.text)}</p>${c.prs.length ? `\n<p class="p-prs"><span>Pull request${c.prs.length === 1 ? '' : 's'}</span> ${c.prs.map((m) => `<a href="${esc(m.url)}" title="${esc(m.title)}">#${m.number}</a>`).join(' ')}</p>` : ''}
-</li>`,
-    )
-    .join('\n')
+  const lead = cs[0]
+  const rest = cs.slice(1)
+  const personHtml = (c: Card, cls = 'person') => `<li class="${cls}">
+<a class="p-head" href="${esc(c.url)}"><img class="av" src="${A('av-' + c.avatar)}" width="44" height="44" loading="lazy" decoding="async" alt=""><span class="p-id"><span class="p-name">${esc(c.name)}</span><span class="p-handle">@${esc(c.handle)} · ${esc(c.role)}</span></span></a>
+<p class="p-what">${esc(c.text)}</p>${c.prs.length ? `\n<p class="p-prs">${c.prs.map((m) => `<a href="${esc(m.url)}" title="${esc(m.title)}">PR #${m.number}</a>`).join(' ')}</p>` : ''}
+</li>`
   const quotesHtml = C.QUOTES.map(
     (q) => `<li><figure class="quote">
 <blockquote><p>${esc(q.text)}</p></blockquote>
-<figcaption><a href="${esc(q.url)}">${esc(q.who)} (@${esc(q.handle)}) on X, about ${esc(q.about)}</a></figcaption>
+<figcaption><a href="${esc(q.url)}">${esc(q.who)}<span> @${esc(q.handle)} on X</span></a></figcaption>
 </figure></li>`,
   ).join('\n')
   return (
     head({ title: SITE.title, desc: SITE.description, path: '/', index: true }) +
     `<body>
 ${header}<main id="main">
-<section class="announce" aria-label="Contest announcement" id="announce">
-<div class="wrap">
-<div class="announce-in">
-<p class="announce-kicker">${esc(C.WIN.kicker)}</p>
-<h2>${esc(C.WIN.headline)}</h2>
-<p>${esc(C.WIN.body)}</p>
-<div class="announce-links">
-<a class="btn btn-primary" href="${esc(C.WIN.announcementUrl)}">${esc(C.WIN.announcementLabel)}</a>
-<a class="btn btn-ghost" href="${esc(C.WIN.resultsUrl)}">${esc(C.WIN.resultsLabel)}</a>
+<section class="poster" aria-labelledby="title">
+<div class="wrap poster-frame">
+${marks}
+<div class="poster-top">
+<div class="title-block">
+<h1 id="title" class="poster-title">Infomarchy</h1>
+<p class="poster-tag">${esc(C.TAGLINE)}</p>
 </div>
-</div>
-</div>
-</section>
-<section class="hero">
-<div class="wrap hero-in">
-<p class="eyebrow">Omarchy plugin</p>
-<h1>Infomarchy</h1>
-<p class="lead">${esc(C.TAGLINE)}</p>
-<p class="sub">${esc(C.SUB)}</p>
-<div class="links">
-<a class="btn btn-primary" href="${SITE.repo}">View on GitHub</a>
-<a class="btn btn-ghost" href="${SITE.home}">Back to nixfred.com</a>
-<a class="link-quiet" href="#install">Install</a>
-</div>
-</div>
-</section>
-
-<section class="sec" id="install">
-<div class="wrap">
-<h2>Install</h2>
-<p>Three commands, copied from the project README.</p>
-<div class="code">
-<pre><code id="install-code">${installHtml()}</code></pre>
-<button class="copy" id="copy-install" type="button" aria-label="Copy the install commands">Copy</button>
-</div>
-<p class="lbl">Requirements</p>
-<ul class="reqs" id="install-reqs">
-${C.REQUIREMENTS.map((r) => `<li>${esc(r)}</li>`).join('\n')}
+<div class="bill-wrap">
+<p class="bill-head">Live on your wallpaper</p>
+<ul class="bill" aria-label="Agents Infomarchy detects">
+${lineupHtml()}
 </ul>
-<p class="note">${esc(C.REQUIREMENTS_OPTIONAL)}</p>
-<p class="note">${esc(C.INSTALL_NOTE)}</p>
-<p class="note">${esc(C.COMPAT)}</p>
+<p class="bill-note">${esc(C.LINEUP_NOTE)}</p>
+</div>
+</div>
+<a class="snipe" href="#win"><span>${esc(C.WIN.snipe)}</span></a>
+<div class="admit" id="install">
+<div class="admit-copy">
+<h2 class="admit-h">Install in three commands</h2>
+<p class="admit-note">Copied from the project README. Needs Omarchy Quattro and bun. <a href="#requirements">Full requirements</a></p>
+<p class="admit-links"><a class="btn" href="${SITE.repo}">Source on GitHub</a><span class="admit-stat">${nf.format(s.stars)} stars · MIT</span></p>
+</div>
+<div class="code">
+<div class="code-bar"><span>Terminal</span><button class="copy" id="copy-install" type="button" aria-label="Copy the install commands">Copy</button></div>
+<pre><code id="install-code">${installHtml()}</code></pre>
+</div>
+</div>
 </div>
 </section>
 
-<section class="sec" id="demo">
-<div class="wrap">
-<h2>What it looks like</h2>
-<figure class="shot">
-<div class="frame">
-<img src="${A('preview-1600.webp')}" srcset="${A('preview-800.webp')} 800w, ${A('preview-1600.webp')} 1600w" sizes="(max-width: 1080px) 100vw, 1080px" width="1600" height="900" loading="lazy" decoding="async" alt="${esc(C.DEMO_ALT)}">
+<section class="win" id="win" aria-labelledby="win-h">
+<div class="wrap win-in">
+<h2 id="win-h" class="win-h">${esc(C.WIN.headline)}</h2>
+<p class="win-results">${esc(C.WIN.results)}</p>
+<div class="win-side">
+<p>${esc(C.WIN.body)}</p>
+<p class="win-links"><a class="btn" href="${esc(C.WIN.announcementUrl)}">${esc(C.WIN.announcementLabel)}</a><a class="btn btn-line" href="${esc(C.WIN.resultsUrl)}">${esc(C.WIN.resultsLabel)}</a></p>
 </div>
+</div>
+</section>
+
+<section class="sec" id="demo" aria-labelledby="demo-h">
+<div class="wrap">
+<div class="sec-head"><h2 id="demo-h">What it looks like</h2><p>The real plugin on an empty Omarchy desktop, rendered with its built-in demo mode.</p></div>
+<figure class="shot">
+<img src="${A('preview-1600.webp')}" srcset="${A('preview-800.webp')} 800w, ${A('preview-1600.webp')} 1600w" sizes="(max-width: 1240px) 100vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="${esc(C.DEMO_ALT)}">
 <figcaption><strong>Demo data.</strong> ${esc(C.DEMO_CAPTION.replace(/^Demo data\. /, ''))}</figcaption>
 </figure>
 </div>
 </section>
 
-<section class="sec" id="features">
+<section class="sec" id="features" aria-labelledby="features-h">
 <div class="wrap">
-<h2>Features</h2>
-<ul class="grid">
-${cards}
+<div class="sec-head"><h2 id="features-h">What is on the desk</h2><p>Nine things it does, from the cards on the wallpaper to the desk in your browser. All of it is drawn in your current Omarchy theme.</p></div>
+<ul class="program">
+${program}
 </ul>
 </div>
 </section>
 
-<section class="sec" id="stats">
-<div class="wrap">
-<h2>On GitHub</h2>
-<ul class="stats">
-<li><b>${nf.format(s.stars)}</b> stars</li>
-<li><b>${nf.format(s.forks)}</b> forks</li>
-<li><b>${nf.format(cs.length)}</b> contributors</li>
-<li>MIT license</li>
+<section class="sec" id="requirements" aria-labelledby="req-h">
+<div class="wrap req-in">
+<div class="sec-head"><h2 id="req-h">Before you install</h2><p>${esc(C.COMPAT)}</p></div>
+<div class="req-cols">
+<ul class="reqs" id="install-reqs">
+${C.REQUIREMENTS.map((r) => `<li>${esc(r)}</li>`).join('\n')}
 </ul>
-<p class="note">Star counts and the contributor count are from GitHub, ${date}.</p>
+<div class="req-notes">
+<p>${esc(C.REQUIREMENTS_OPTIONAL)}</p>
+<p>${esc(C.INSTALL_NOTE)}</p>
+<p><a href="${C.SHORTCUTS_URL}">Set up the SUPER + I shortcut</a></p>
+</div>
+</div>
 </div>
 </section>
 
-<section class="sec" id="contributors">
+<section class="sec" id="proof" aria-labelledby="proof-h">
 <div class="wrap">
-<h2>Contributors</h2>
-<p>${cs.length} people have contributed to Infomarchy. Here is what each of them added, from their merged pull requests.</p>
-<ul class="people">
-${peopleHtml}
-</ul>
-<p class="note">Contributor list and pull requests from GitHub, ${longDate(people.fetched)}. Bots are not listed.</p>
-</div>
-</section>
-
-<section class="sec" id="proof">
-<div class="wrap">
-<h2>In the wild</h2>
-<p>Public posts on X from people who use it, quoted word for word. A few are excerpts of a longer post.</p>
-<ul class="quotes" tabindex="0" aria-label="Posts about Infomarchy, swipe sideways for more">
+<div class="sec-head"><h2 id="proof-h">What people say</h2><p>Public posts on X, quoted word for word. A few are excerpts of a longer post.</p></div>
+<ul class="quotes">
 ${quotesHtml}
 </ul>
 </div>
 </section>
 
-<section class="sec" id="more">
+<section class="sec" id="contributors" aria-labelledby="credits-h">
 <div class="wrap">
-<h2>Part of nixfred.com</h2>
-<p class="back"><span>Infomarchy is one of Fred Nix's projects.</span> <a class="ul-link" href="${SITE.home}">See the rest at nixfred.com</a></p>
+<div class="sec-head"><h2 id="credits-h">Credits</h2><p>${cs.length} people have contributed to Infomarchy. ${nf.format(s.stars)} stars and ${nf.format(s.forks)} forks on GitHub. Here is what each person added, from their merged pull requests.</p></div>
+<ul class="people">
+${personHtml(lead, 'person person-lead')}
+${rest.map((c) => personHtml(c)).join('\n')}
+</ul>
+<p class="note">Stars and forks from GitHub, ${date}. Contributor list and pull requests from GitHub, ${longDate(people.fetched)}. Bots are not listed.</p>
 </div>
 </section>
 </main>
@@ -410,16 +434,15 @@ function notFoundHtml() {
   return (
     head({ title: 'Page not found | Infomarchy', desc: 'That page does not exist.', path: '/404.html', index: false }) +
     `<body>
-${header}<main id="main" class="nf">
-<div class="wrap hero-in">
-<p class="eyebrow">404</p>
-<h1>Page not found</h1>
-<p class="lead">That page does not exist.</p>
-<div class="links">
-<a class="btn btn-primary" href="/">Infomarchy home</a>
-<a class="btn btn-ghost" href="${SITE.home}">Back to nixfred.com</a>
+${header}<main id="main">
+<section class="poster poster-nf">
+<div class="wrap poster-frame">
+${marks}
+<h1 class="poster-title nf-title">404: not on the bill</h1>
+<p class="poster-tag">That page does not exist.</p>
+<p class="admit-links"><a class="btn" href="/">Infomarchy home</a><a class="btn btn-line" href="${SITE.home}">nixfred.com</a></p>
 </div>
-</div>
+</section>
 </main>
 ${footer}</body>
 </html>
@@ -506,6 +529,31 @@ Fred Nix, Atlanta, GA${SITE.email ? `, ${SITE.email}` : ''}
 `
 }
 
+/* ------------------------------------------------------------- llms.txt */
+function llmsTxt() {
+  return `# Infomarchy
+
+> ${C.SUB} ${C.WIN.headline}: ${C.WIN.results}
+
+Infomarchy is by Fred Nix and Larry. It is an Omarchy plugin; Omarchy itself is a separate project. Plugin facts come from the public README at ${SITE.repo}.
+
+## Docs
+
+- [Full page as markdown](${SITE.origin}/index.md): install, requirements, features, contest result, contributors and quotes
+- [Install skill for agents](${SITE.origin}/.well-known/agent-skills/install-infomarchy/SKILL.md): requirements and the three install commands
+- [Source and README](${SITE.repo}): the plugin itself, MIT licensed
+
+## Contest
+
+- [${C.WIN.announcementLabel}](${C.WIN.announcementUrl}): @omarchy, ${C.WIN.announced}
+- [${C.WIN.resultsLabel}](${C.WIN.resultsUrl})
+
+## Optional
+
+- [nixfred.com](${SITE.home}): Fred Nix's other projects
+`
+}
+
 /* --------------------------------------------------------------- skills */
 function renderSkills() {
   const dir = join(SRC, 'skills')
@@ -569,6 +617,7 @@ for (const x of people.people) emitAsset('av-' + x.avatar, readFileSync(join(AVA
 writeFileSync(join(DIST, 'index.html'), indexHtml(stats, people))
 writeFileSync(join(DIST, '404.html'), notFoundHtml())
 writeFileSync(join(DIST, 'index.md'), indexMd(stats, people))
+writeFileSync(join(DIST, 'llms.txt'), llmsTxt())
 writeFileSync(
   join(DIST, 'robots.txt'),
   `User-agent: *\nContent-Signal: ai-train=no, search=yes, ai-input=yes\nAllow: /\n\nSitemap: ${SITE.origin}/sitemap.xml\n`,
@@ -584,7 +633,7 @@ writeFileSync(
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
@@ -596,6 +645,7 @@ writeFileSync(
   Link: </.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"
   Link: </.well-known/agent-skills/install-infomarchy/SKILL.md>; rel="service-doc"; type="text/markdown"
   Link: </index.md>; rel="alternate"; type="text/markdown"
+  Link: </llms.txt>; rel="describedby"; type="text/plain"
 
 /.well-known/*
   Access-Control-Allow-Origin: *
@@ -608,6 +658,9 @@ writeFileSync(
 
 /index.md
   Content-Type: text/markdown; charset=utf-8
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
 `,
 )
 renderSkills()
